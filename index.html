@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a4f59">
+<meta name="description" content="Warabandi / ਵਾਰਬੰਦੀ — outlet wari calculator for patwaris">
+<title>ਵਾਰਬੰਦੀ ਸਹਾਇਕ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3C16 3 6 14.5 6 20.5a10 10 0 0 0 20 0C26 14.5 16 3 16 3z" fill="#fff"/>
+      <path d="M11 21.5c1.5 3 4.2 4.2 7 3.6" stroke="#0e6b78" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1 data-i18n="appTitle">ਵਾਰਬੰਦੀ ਸਹਾਇਕ</h1>
+      <p data-i18n="appSub"></p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btnInstall" class="btn light" hidden data-i18n="install"></button>
+    <select id="lang" aria-label="Language">
+      <option value="pa">ਪੰਜਾਬੀ</option>
+      <option value="hi">हिन्दी</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+</header>
+
+<main>
+
+  <section class="outlets">
+    <label class="lbl" for="outletSel" data-i18n="outlet"></label>
+    <select id="outletSel"></select>
+    <button id="btnNew" class="btn" data-i18n="btnNew"></button>
+    <button id="btnDup" class="btn ghost" data-i18n="btnDup"></button>
+    <button id="btnDel" class="btn ghost danger" data-i18n="btnDel"></button>
+    <span class="grow"></span>
+    <button id="btnUndo" class="btn ghost" data-i18n="btnUndo" disabled></button>
+    <span id="savedAt" class="saved"></span>
+  </section>
+
+  <details class="card" id="infoCard" open>
+    <summary><span data-i18n="infoTitle"></span></summary>
+    <div class="grid">
+      <label class="fld"><span data-i18n="fRd"></span><input type="text" data-bind="meta.rd" autocomplete="off"></label>
+      <label class="fld"><span data-i18n="fCanal"></span><input type="text" data-bind="meta.canal" autocomplete="off"></label>
+      <label class="fld"><span data-i18n="fVillage"></span><input type="text" data-bind="meta.village" autocomplete="off"></label>
+      <label class="fld"><span data-i18n="fHadbast"></span><input type="text" data-bind="meta.hadbast" autocomplete="off"></label>
+      <label class="fld"><span data-i18n="fTehsil"></span><input type="text" data-bind="meta.tehsil" autocomplete="off"></label>
+      <label class="fld"><span data-i18n="fDistrict"></span><input type="text" data-bind="meta.district" autocomplete="off"></label>
+      <label class="fld"><span data-i18n="fPatwari"></span><input type="text" data-bind="meta.patwari" autocomplete="off"></label>
+      <label class="fld"><span data-i18n="fSeason"></span>
+        <select data-bind="meta.season">
+          <option value="kharif" data-i18n="sKharif"></option>
+          <option value="rabi" data-i18n="sRabi"></option>
+        </select>
+      </label>
+      <label class="fld"><span data-i18n="fDate"></span><input type="date" data-bind="meta.date"></label>
+    </div>
+  </details>
+
+  <details class="card" id="setCard">
+    <summary><span data-i18n="setTitle"></span><small id="setSummary"></small></summary>
+    <div class="grid">
+      <label class="fld"><span data-i18n="sUnit"></span>
+        <select data-bind="cfg.unit">
+          <option value="kanal" data-i18n="uKanal"></option>
+          <option value="acre" data-i18n="uAcre"></option>
+        </select>
+      </label>
+      <label class="fld"><span data-i18n="sBasis"></span>
+        <select data-bind="cfg.basis">
+          <option value="cca">CCA</option>
+          <option value="ga">GA</option>
+          <option value="vca">VCA</option>
+          <option value="nakad" data-i18n="colNakad"></option>
+        </select>
+      </label>
+      <label class="fld"><span data-i18n="sCycle"></span><input type="number" min="1" step="any" inputmode="decimal" data-type="number" data-bind="cfg.cycleHours"></label>
+      <label class="fld"><span data-i18n="sStart"></span><input type="date" data-bind="cfg.startDate"></label>
+      <label class="fld"><span data-i18n="sStartTime"></span><input type="time" data-bind="cfg.startTime"></label>
+      <label class="fld"><span data-i18n="sOrder"></span>
+        <select data-bind="cfg.order">
+          <option value="head" data-i18n="oHead"></option>
+          <option value="tail" data-i18n="oTail"></option>
+        </select>
+      </label>
+      <label class="fld"><span data-i18n="sStep"></span>
+        <select id="stepSel" data-bind="cfg.step" data-type="number">
+          <option value="1">1</option><option value="2">2</option><option value="5">5</option>
+          <option value="10">10</option><option value="15">15</option>
+        </select>
+      </label>
+    </div>
+    <fieldset class="cols">
+      <legend data-i18n="sCols"></legend>
+      <label class="chk"><input type="checkbox" data-bind="cfg.cols.father"><span data-i18n="fFather"></span></label>
+      <label class="chk"><input type="checkbox" data-bind="cfg.cols.khewat"><span data-i18n="fKhewat"></span></label>
+      <label class="chk"><input type="checkbox" data-bind="cfg.cols.khasra"><span data-i18n="fKhasra"></span></label>
+      <label class="chk"><input type="checkbox" data-bind="cfg.cols.remarks"><span data-i18n="fRemarks"></span></label>
+    </fieldset>
+  </details>
+
+  <section id="summary" class="stats" aria-live="polite"></section>
+
+  <section class="card tablecard">
+    <div class="tbl-tools">
+      <label class="mini"><span data-i18n="sUnit"></span>
+        <select data-bind="cfg.unit">
+          <option value="kanal" data-i18n="uKanal"></option>
+          <option value="acre" data-i18n="uAcre"></option>
+        </select>
+      </label>
+      <label class="mini"><span data-i18n="sBasis"></span>
+        <select data-bind="cfg.basis">
+          <option value="cca">CCA</option>
+          <option value="ga">GA</option>
+          <option value="vca">VCA</option>
+          <option value="nakad" data-i18n="colNakad"></option>
+        </select>
+      </label>
+      <span class="grow"></span>
+      <button id="btnAddRow" class="btn" data-i18n="btnAddRow"></button>
+      <button id="btnAdd5" class="btn ghost" data-i18n="btnAdd5"></button>
+      <button id="btnPaste" class="btn ghost" data-i18n="btnPaste"></button>
+      <select id="sortSel" class="sel-btn">
+        <option value="" data-i18n="sortPh"></option>
+        <option value="name" data-i18n="sortName"></option>
+        <option value="cca" data-i18n="sortCca"></option>
+      </select>
+      <select id="moreSel" class="sel-btn">
+        <option value="" data-i18n="morePh"></option>
+        <option value="empty" data-i18n="moreEmpty"></option>
+        <option value="clear" data-i18n="moreClear"></option>
+      </select>
+    </div>
+    <div class="tbl-wrap">
+      <table id="tbl">
+        <thead></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section id="warnings" class="card warn"></section>
+
+  <section class="card export">
+    <h2 data-i18n="expTitle"></h2>
+    <div class="btns">
+      <button id="btnPrint" class="btn" data-i18n="btnPrint"></button>
+      <button id="btnCsv" class="btn" data-i18n="btnCsv"></button>
+      <button id="btnWa" class="btn wa" data-i18n="btnWa"></button>
+      <button id="btnCopy" class="btn ghost" data-i18n="btnCopy"></button>
+      <button id="btnBackup" class="btn ghost" data-i18n="btnBackup"></button>
+      <button id="btnRestore" class="btn ghost" data-i18n="btnRestore"></button>
+      <button id="btnTemplate" class="btn ghost" data-i18n="btnTemplate"></button>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot"><p data-i18n="note"></p></footer>
+
+<dialog id="pasteDlg">
+  <form method="dialog" onsubmit="return false">
+    <h2 data-i18n="pasteTitle"></h2>
+    <p class="hint" data-i18n="pasteHint"></p>
+    <p class="hint warnhint" data-i18n="pasteHint2"></p>
+    <textarea id="pasteTxt" rows="9" spellcheck="false" placeholder="Name&#9;GA&#9;VCA&#9;CCA&#9;Nakad"></textarea>
+    <div class="dlg-row">
+      <label class="btn ghost filebtn"><span data-i18n="pasteFile"></span><input type="file" id="pasteFile" accept=".csv,.tsv,.txt,text/plain,text/csv" hidden></label>
+      <label class="mini"><span data-i18n="pasteUnit"></span>
+        <select id="pasteUnit">
+          <option value="kanal" data-i18n="uKanal"></option>
+          <option value="acre" data-i18n="uAcre"></option>
+        </select>
+      </label>
+    </div>
+    <div class="dlg-row">
+      <label class="chk"><input type="radio" name="pmode" value="append" checked><span data-i18n="pasteAppend"></span></label>
+      <label class="chk"><input type="radio" name="pmode" value="replace"><span data-i18n="pasteReplace"></span></label>
+    </div>
+    <div class="dlg-row end">
+      <strong id="pasteInfo"></strong>
+      <span class="grow"></span>
+      <button type="button" id="pasteCancel" class="btn ghost" data-i18n="cancel"></button>
+      <button type="button" id="pasteGo" class="btn" data-i18n="pasteGo" disabled></button>
+    </div>
+  </form>
+</dialog>
+
+<div id="printArea"></div>
+<div id="toast" role="status"></div>
+
+<script src="calc.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
